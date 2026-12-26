@@ -35,7 +35,7 @@ jobs:
       - name: install Rust stable
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
       - uses: pnpm/action-setup@v6
 
@@ -46,7 +46,7 @@ jobs:
         run: pnpm install --save-dev @tauri-apps/cli --workspace-root
 
       - name: Build Android Debug APK
-        run: pnpm run tauri android build --apk --debug --target aarch64
+        run: pnpm run tauri android build --apk --debug
 
       - name: Publish Dev APK Release
         uses: softprops/action-gh-release@v2
