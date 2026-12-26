@@ -4,7 +4,6 @@
 
   import { fly } from "svelte/transition";
   import TileGrid from "$lib/components/tiles/TileGrid.svelte";
-  import DigitalClock from "$lib/components/DigitalClock.svelte";
 
   type Props = {
     tiles: TileModel[];
@@ -16,10 +15,6 @@
 </script>
 
 <div class="container">
-  <header class="clock-header">
-    <DigitalClock />
-  </header>
-
   <div class="content-area">
     {#key folder.id}
       <div
@@ -49,11 +44,6 @@
     overflow: hidden;
   }
 
-  .clock-header {
-    flex-shrink: 0;
-    padding-top: 0.25rem;
-  }
-
   .content-area {
     position: relative;
     flex: 1;
@@ -71,6 +61,6 @@
     width: 100%;
 
     overflow: hidden;
-    padding: 0.5rem 1rem 1rem 1rem;
+    padding: 1rem;
   }
 </style>
